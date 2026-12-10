@@ -433,6 +433,103 @@
             showToast("Progress dan draf telah di-reset sepenuhnya.", "info");
         }
 
+        function confirmHardReset() {
+            SoundFX.play('click');
+            const modal = document.getElementById('hard-reset-modal');
+            const input = document.getElementById('input-hard-reset-confirm');
+            const btn = document.getElementById('btn-execute-hard-reset');
+            if (input) input.value = '';
+            if (btn) btn.disabled = true;
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeHardResetModal() {
+            const modal = document.getElementById('hard-reset-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function validateHardResetInput(val) {
+            const btn = document.getElementById('btn-execute-hard-reset');
+            if (btn) {
+                const isValid = (val || '').trim().toUpperCase() === 'RESET';
+                btn.disabled = !isValid;
+            }
+        }
+
+        function executeHardReset() {
+            SoundFX.play('error');
+            const chkPreserveApi = document.getElementById('chk-preserve-api-keys');
+            const keepApi = chkPreserveApi ? chkPreserveApi.checked : true;
+
+            // 1. Preserve API Key & Cloud Config if requested
+            let savedApiKey = null;
+            let savedModel = null;
+            let savedThinking = null;
+            let savedSupabaseUrl = null;
+            let savedSupabaseKey = null;
+
+            if (keepApi) {
+                savedApiKey = localStorage.getItem('ielts_gemini_api_key');
+                savedModel = localStorage.getItem('ielts_gemini_model');
+                savedThinking = localStorage.getItem('ielts_gemini_thinking_mode');
+                savedSupabaseUrl = localStorage.getItem('ielts_sync_supabase_url');
+                savedSupabaseKey = localStorage.getItem('ielts_sync_supabase_key');
+            }
+
+            // 2. Wipe all ielts keys from localStorage
+            try {
+                const keysToRemove = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k && (k.startsWith('ielts_') || k.startsWith('vocab_') || k.includes('affirmation') || k.includes('synthesis'))) {
+                        keysToRemove.push(k);
+                    }
+                }
+                keysToRemove.forEach(k => localStorage.removeItem(k));
+
+                // Explicit removals of core keys for safety
+                localStorage.removeItem('ielts_roadmap_save_v4_0');
+                localStorage.removeItem('ielts_vocab_bank_v1');
+                localStorage.removeItem('ielts_vocab_backup');
+                localStorage.removeItem('ielts_study_streak_v1');
+                localStorage.removeItem('ielts_daily_affirmation_v1');
+                localStorage.removeItem('ielts_synthesis_sessions_v1');
+                localStorage.removeItem('ielts_boss_essay_draft');
+                localStorage.removeItem('ielts_ai_lab_draft');
+                localStorage.removeItem('ielts_boss_selected_prompt');
+                localStorage.removeItem('ielts_target_accent');
+                localStorage.removeItem('ielts_speaking_grammar_mode');
+                localStorage.removeItem('ielts_tts_selected_voice');
+                localStorage.removeItem('ielts_tts_selected_rate');
+                localStorage.removeItem('ielts_sync_pairing_code');
+                localStorage.removeItem('ielts_sync_last_timestamp');
+                localStorage.removeItem('ielts_sync_auto_enabled');
+
+                // 3. Restore preserved credentials
+                if (keepApi) {
+                    if (savedApiKey) localStorage.setItem('ielts_gemini_api_key', savedApiKey);
+                    if (savedModel) localStorage.setItem('ielts_gemini_model', savedModel);
+                    if (savedThinking) localStorage.setItem('ielts_gemini_thinking_mode', savedThinking);
+                    if (savedSupabaseUrl) localStorage.setItem('ielts_sync_supabase_url', savedSupabaseUrl);
+                    if (savedSupabaseKey) localStorage.setItem('ielts_sync_supabase_key', savedSupabaseKey);
+                }
+            } catch (err) {
+                console.error("Hard reset storage wipe error:", err);
+            }
+
+            closeHardResetModal();
+            showToast("Hard Reset Berhasil! Memuat ulang sistem dari kondisi awal...", "info");
+
+            setTimeout(() => {
+                window.location.reload();
+            }, 600);
+        }
+
+        window.confirmHardReset = confirmHardReset;
+        window.closeHardResetModal = closeHardResetModal;
+        window.validateHardResetInput = validateHardResetInput;
+        window.executeHardReset = executeHardReset;
+
         function addXP(amount) {
             playerState.xp += amount;
             const newLevel = Math.floor(playerState.xp / LEVEL_XP) + 1;

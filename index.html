@@ -3640,15 +3640,18 @@
 
             <!-- TAB / SECTION 4: DATA & DANGER ZONE -->
             <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-3 border-t border-slate-800">
-                <div class="flex items-center space-x-2 w-full sm:w-auto">
-                    <button onclick="removeSavedApiKey()" class="text-xs text-amber-400 hover:text-amber-300 font-mono py-1.5 px-3 rounded-lg border border-amber-500/20 hover:border-amber-500/40 transition-all">
-                        <i class="fa-solid fa-trash-can mr-1"></i> Hapus API Key
+                <div class="flex items-center flex-wrap gap-2 w-full sm:w-auto">
+                    <button onclick="removeSavedApiKey()" class="text-xs text-amber-400 hover:text-amber-300 font-mono py-1.5 px-3 rounded-lg border border-amber-500/20 hover:border-amber-500/40 transition-all cursor-pointer">
+                        <i class="fa-solid fa-key mr-1"></i> Hapus API Key
                     </button>
-                    <button onclick="closeApiKeyModal(); confirmResetProgress();" class="text-xs text-red-400 hover:text-red-300 font-mono py-1.5 px-3 rounded-lg border border-red-500/20 hover:border-red-500/40 transition-all">
-                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> Reset Save Data
+                    <button onclick="closeApiKeyModal(); confirmResetProgress();" class="text-xs text-orange-400 hover:text-orange-300 font-mono py-1.5 px-3 rounded-lg border border-orange-500/20 hover:border-orange-500/40 transition-all cursor-pointer" title="Hanya reset level, XP, dan tahapan roadmap">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset Progres Saja
+                    </button>
+                    <button onclick="closeApiKeyModal(); confirmHardReset();" id="btn-open-hard-reset" class="text-xs text-red-400 hover:text-red-200 bg-red-950/40 hover:bg-red-900/60 font-mono py-1.5 px-3 rounded-lg border border-red-500/40 hover:border-red-500/70 transition-all font-bold cursor-pointer" title="Hapus seluruh data aplikasi ke kondisi awal pabrik">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> Hard Reset Total
                     </button>
                 </div>
-                <button onclick="closeApiKeyModal()" class="w-full sm:w-auto px-5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl transition-all font-mono">
+                <button onclick="closeApiKeyModal()" class="w-full sm:w-auto px-5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl transition-all font-mono cursor-pointer">
                     Tutup Pengaturan
                 </button>
             </div>
@@ -4462,6 +4465,88 @@
                 </button>
                 <button onclick="executeResetProgress()" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl transition-all">
                     Ya, Reset Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hard Reset (Factory Reset) Confirmation Custom Modal -->
+    <div id="hard-reset-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-red-500/60 w-full max-w-lg rounded-2xl p-6 space-y-4 shadow-2xl relative">
+            <button onclick="closeHardResetModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg p-1 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Header -->
+            <div class="flex items-center space-x-3 border-b border-red-500/20 pb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center text-lg border border-red-500/40 shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <span>Hard Reset (Kembali ke Setelan Pabrik)</span>
+                    </h3>
+                    <p class="text-[11px] text-red-400 font-mono">Tindakan destruktif permanen &bull; Tidak dapat dibatalkan</p>
+                </div>
+            </div>
+
+            <!-- Danger Warning Body -->
+            <div class="space-y-3 text-xs leading-relaxed text-slate-300">
+                <p>
+                    Hard Reset akan menghapus <strong>seluruh data aplikasi</strong> dan mengembalikan sistem ke kondisi awal (Day 1). Data yang akan dihapus:
+                </p>
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-red-500/30 space-y-1.5 font-mono text-[11px]">
+                    <div class="flex items-center gap-2 text-rose-300">
+                        <i class="fa-solid fa-trash-can text-[10px] text-red-400"></i>
+                        <span>Seluruh Vocab Bank & riwayat Spaced Repetition</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-rose-300">
+                        <i class="fa-solid fa-trash-can text-[10px] text-red-400"></i>
+                        <span>Level, XP, Stages Roadmap & Badges Achievements</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-rose-300">
+                        <i class="fa-solid fa-trash-can text-[10px] text-red-400"></i>
+                        <span>Seluruh sesi & riwayat matriks Synthesis Lab</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-rose-300">
+                        <i class="fa-solid fa-trash-can text-[10px] text-red-400"></i>
+                        <span>Riwayat streak belajar & data ritual afirmasi harian</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-rose-300">
+                        <i class="fa-solid fa-trash-can text-[10px] text-red-400"></i>
+                        <span>Draf esai, rekaman speaking, & pairing cloud sync</span>
+                    </div>
+                </div>
+
+                <!-- API Key Preservation Checkbox -->
+                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <label for="chk-preserve-api-keys" class="font-bold text-slate-200 cursor-pointer flex items-center gap-1.5 text-xs">
+                            <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+                            <span>Pertahankan Gemini API Key & Supabase URL</span>
+                        </label>
+                        <p class="text-[10px] text-slate-400">Tetap simpan kredensial API agar tidak perlu input ulang setelah reload.</p>
+                    </div>
+                    <input type="checkbox" id="chk-preserve-api-keys" checked class="w-4 h-4 accent-cyan-500 rounded cursor-pointer">
+                </div>
+
+                <!-- Confirmation typing guard -->
+                <div class="space-y-1.5 pt-1">
+                    <label for="input-hard-reset-confirm" class="block font-mono text-[11px] font-bold text-slate-300">
+                        Ketik <strong class="text-red-400">RESET</strong> untuk mengonfirmasi:
+                    </label>
+                    <input type="text" id="input-hard-reset-confirm" oninput="validateHardResetInput(this.value)" placeholder="Ketik kata RESET di sini..." class="w-full bg-slate-950 border border-slate-800 focus:border-red-500 rounded-xl px-3.5 py-2 text-xs font-mono uppercase text-red-300 placeholder-slate-600 focus:outline-none tracking-widest font-bold">
+                </div>
+            </div>
+
+            <!-- Footer Action Buttons -->
+            <div class="flex justify-end space-x-3 pt-2 border-t border-slate-800">
+                <button onclick="closeHardResetModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl transition-all cursor-pointer">
+                    Batal
+                </button>
+                <button id="btn-execute-hard-reset" onclick="executeHardReset()" disabled class="px-5 py-2 bg-red-600 hover:bg-red-500 disabled:bg-slate-800 disabled:text-slate-600 disabled:border-slate-800 disabled:cursor-not-allowed text-white text-xs font-bold font-mono rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-skull-crossbones"></i>
+                    <span>Hapus & Reset Total</span>
                 </button>
             </div>
         </div>

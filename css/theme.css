@@ -838,7 +838,9 @@ html.light-mode #sidebar-model-badge {
         html.light-mode #modal-quest > div,
         html.light-mode #modal-achievements > div,
         html.light-mode #modal-prompt > div,
-        html.light-mode #modal-reset > div {
+        html.light-mode #modal-reset > div,
+        html.light-mode #reset-confirm-modal > div,
+        html.light-mode #hard-reset-modal > div {
             background-color: #ffffff !important;
             border-color: #e2e8f0 !important;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
@@ -1639,3 +1641,40 @@ html.light-mode #btn-card-mastered {
 .deliberate-step-pill:hover {
     transform: translateY(-1px);
 }
+
+        /* Hard Reset Modal in Light Mode */
+        html.light-mode #hard-reset-modal > div {
+            background-color: #ffffff !important;
+            border-color: #fecdd3 !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+        }
+        html.light-mode #hard-reset-modal div[class*="bg-slate-950"] {
+            background-color: #fff1f2 !important;
+            border-color: #fecdd3 !important;
+        }
+        html.light-mode #hard-reset-modal input[type="text"] {
+            background-color: #ffffff !important;
+            border-color: #fca5a5 !important;
+            color: #991b1b !important;
+        }
+        html.light-mode #hard-reset-modal .text-white {
+            color: #0f172a !important;
+        }
+        html.light-mode #hard-reset-modal .text-slate-300 {
+            color: #334155 !important;
+        }
+        html.light-mode #hard-reset-modal .text-slate-200 {
+            color: #1e293b !important;
+        }
+        html.light-mode #hard-reset-modal .text-rose-300 {
+            color: #9f1239 !important;
+        }
+        html.light-mode #hard-reset-modal button[onclick*="closeHardResetModal"] {
+            background-color: #f1f5f9 !important;
+            color: #475569 !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        html.light-mode #hard-reset-modal button[onclick*="closeHardResetModal"]:hover {
+            background-color: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
